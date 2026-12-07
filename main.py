@@ -19,6 +19,7 @@ def main() -> None:
         raise ValueError("entry must be 1-140 non-blank characters")
     if "\n" in LINE or "\r" in LINE:
         raise ValueError("entry must be one line")
+    LINE.encode("utf-8")  # gate reads UTF-8; fail here, not at grading
     target = Path(os.environ.get("OUTPUT_DIR", "/output")) / "entry.txt"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(LINE, encoding="utf-8")
